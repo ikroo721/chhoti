@@ -4,9 +4,8 @@ import Numbers from './components/Numbers'
 import Words from './components/Words'
 import TypedLetter from './components/TypedLetter'
 import Gudiya from './components/Gudiya'
-import Toast from './components/Toast'
+import Postscript from './components/Postscript'
 import MusicToggle from './components/MusicToggle'
-import Footer from './components/Footer'
 
 export default function App() {
   return (
@@ -18,9 +17,8 @@ export default function App() {
         <Words />
         <TypedLetter />
         <Gudiya />
-        <Toast />
+        <Postscript />
       </main>
-      <Footer />
       <MusicToggle />
     </>
   )

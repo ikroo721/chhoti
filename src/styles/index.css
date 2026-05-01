@@ -624,93 +624,115 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
 }
 
 /* ============================================
-   V — TOAST
+   V — POSTSCRIPT (the closing P.S.)
    ============================================ */
-.chapter-toast { text-align: center; }
-.chapter-toast .chapter-mark { text-align: left; }
+.chapter-postscript {
+  text-align: center;
+  padding-bottom: clamp(5rem, 10vw, 8rem);
+}
+.chapter-postscript .chapter-mark { text-align: left; }
 
-.toast-stage {
-  position: relative;
-  max-width: 720px;
-  margin: clamp(2rem, 4vw, 3rem) auto 0;
-  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 5vw, 3rem);
-}
-.toast-quote {
-  position: absolute;
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 16vw, 11rem);
-  line-height: 0.6;
-  font-weight: 500;
-  color: var(--rose);
-  opacity: 0.18;
-  font-style: italic;
-  pointer-events: none;
-  user-select: none;
-}
-.toast-quote-open {
-  top: -0.1em;
-  left: -0.1em;
-}
-.toast-quote-close {
-  bottom: -0.5em;
-  right: -0.05em;
-}
-.toast-list {
+.ps-stage {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: clamp(0.85rem, 2vw, 1.4rem);
-  position: relative;
-  z-index: 1;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(0.5rem, 3vw, 1.5rem);
+  max-width: 660px;
+  margin: 0 auto;
 }
-.toast-line {
+
+.ps-eyebrow {
+  font-family: var(--font-sans);
+  font-size: clamp(0.65rem, 1.3vw, 0.78rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--rose);
+  font-weight: 500;
+}
+
+.ps-mark {
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(4rem, 14vw, 8.5rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  margin: clamp(0.5rem, 1.5vw, 1rem) 0 clamp(0.75rem, 2vw, 1.5rem);
+  background: linear-gradient(135deg, var(--cream) 0%, var(--rose) 35%, var(--gold) 70%, var(--cream) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 8s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(255, 184, 209, 0.32));
+}
+
+.ps-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 1.6vw, 1rem);
+  margin: clamp(0.5rem, 2vw, 1.25rem) 0;
+  width: 100%;
+  align-items: center;
+}
+
+.ps-line {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.15rem, 2.6vw, 1.85rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
   color: var(--cream);
-  line-height: 1.5;
+  line-height: 1.55;
   letter-spacing: -0.005em;
+  margin: 0;
   max-width: 32ch;
-  margin: 0 auto;
+  padding: 0 0.5rem;
 }
-.toast-sign {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+.ps-line em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ps-emphasis {
   font-family: var(--font-script);
-  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  color: var(--rose);
+  margin: clamp(1rem, 2.5vw, 1.75rem) 0;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.ps-flourish {
+  width: clamp(140px, 26vw, 200px);
+  height: 24px;
+  color: var(--rose);
+  opacity: 0.55;
+  margin: clamp(0.5rem, 2vw, 1.25rem) 0;
+  transform-origin: center;
+}
+
+.ps-sign {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
   color: var(--rose);
   letter-spacing: 0.02em;
   font-weight: 600;
-  text-align: center;
+  line-height: 1.45;
+  margin: clamp(1rem, 2vw, 1.5rem) 0 0;
+  max-width: 28ch;
+  padding: 0 0.5rem;
 }
-
-/* ============================================
-   Footer
-   ============================================ */
-.footer {
-  text-align: center;
-  padding: clamp(3rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3rem);
-  border-top: 1px solid var(--line);
-  margin-top: clamp(3rem, 7vw, 5rem);
-}
-.footer p {
-  font-family: var(--font-serif);
+.ps-sign em {
   font-style: italic;
-  color: var(--muted-2);
-  font-size: clamp(0.9rem, 1.3vw, 0.95rem);
-  margin: 0;
-  padding: 0 1rem;
-}
-.footer .heart {
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   display: inline-block;
-  color: var(--rose-deep);
-  margin: 0 0.3em;
-  animation: heartbeat 1.6s ease-in-out infinite;
-}
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.2); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.15); }
 }
 
 /* ============================================
@@ -763,14 +785,14 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
     gap: 1.75rem;
   }
   .word-block { min-height: 55vh; min-height: 55svh; }
-  .toast-quote-open { top: 0; left: 0; }
-  .toast-quote-close { bottom: -0.3em; right: 0; }
   .gudiya-name {
     font-size: clamp(2.6rem, 12vw, 5rem);
     line-height: 1.1;
   }
   .gudiya-glow { inset: -15% -10%; }
   .gudiya-sparkle { font-size: 1rem !important; }
+  .ps-mark { font-size: clamp(3.5rem, 13vw, 5rem); }
+  .ps-emphasis { font-size: 1.6rem; }
 }
 
 @media (max-width: 420px) {
@@ -778,7 +800,6 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
   .chapter { padding: clamp(3.5rem, 12vw, 5rem) 0; }
   .hero-name { font-size: clamp(2.6rem, 16vw, 4rem); }
   .typed-text { font-size: 0.98rem; min-height: 42em; }
-  .toast-line { font-size: 1.1rem; }
   .number-text { font-size: 0.95rem; }
   .gudiya-name {
     font-size: 2.4rem;
@@ -786,6 +807,10 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
   }
   .gudiya-pre { font-size: 1.3rem; }
   .gudiya-after { font-size: 0.98rem; }
+  .ps-mark { font-size: 3rem; }
+  .ps-line { font-size: 1.05rem; }
+  .ps-sign { font-size: 1.35rem; }
+  .ps-emphasis { font-size: 1.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
